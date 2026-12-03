@@ -13,6 +13,7 @@
   background: #f4f7fa;
 }
 * { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
 body { margin: 0; }
 [hidden] { display: none !important; }
 h1,h2,h3,p,ol,fieldset { margin: 0; }
@@ -28,15 +29,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible {
 .wordmark { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 650; letter-spacing: -.4px; text-decoration: none; color: var(--ink); }
 .source-link { font-size: 15px; color: var(--muted); text-decoration: none; }
 .source-link:hover { color: var(--blue); }
-.layout { max-width: 1280px; margin: 0 auto; padding: 28px 36px 60px; display: grid; grid-template-columns: 218px minmax(0,1fr); gap: 24px; align-items: start; }
-.case-picker { min-width: 0; position: sticky; top: 26px; padding: 18px 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.layout { max-width: 1280px; height: calc(100dvh - 76px); min-height: 0; margin: 0 auto; padding: 22px 36px; display: grid; grid-template-columns: 218px minmax(0,1fr); gap: 24px; align-items: start; }
+.case-picker { min-width: 0; max-height: 100%; overflow-y: auto; padding: 18px 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .case-picker h2 { font-size: 15px; font-weight: 600; margin: 0 12px 15px; color: #586c80; }
 .case-list { display: flex; flex-direction: column; gap: 8px; }
 .case-select { display: none; }
-.case-button { width: 100%; padding: 11px 12px; text-align: left; border: 1px solid transparent; border-radius: 6px; background: transparent; font-size: 15px; line-height: 1.6; color: #596979; transition: background .15s,color .15s; }
+.case-button { width: 100%; padding: 11px 12px; text-align: left; border: 1px solid transparent; border-radius: 6px; background: transparent; font-size: 15px; line-height: 1.6; color: #596979; }
 .case-button:hover { background: #f5f7f9; color: var(--ink); }
 .case-button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 500; }
-.reading-pane { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 27px 30px 6px; box-shadow: 0 4px 18px #183b5b03; }
+.reading-pane { min-width: 0; height: 100%; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-gutter: stable; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 27px 30px 6px; }
 .question-block { padding-bottom: 23px; border-bottom: 1px solid var(--line); }
 h1 { font-size: clamp(24px,2.2vw,28px); line-height: 1.5; letter-spacing: -.2px; font-weight: 600; margin: -2px 0 20px; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 30px; }
@@ -87,7 +88,7 @@ math { font-size: 1em; }
   .masthead { padding-inline: 28px; }
   .layout { padding-inline: 28px; grid-template-columns: 195px minmax(0,1fr); gap: 20px; }
   .reading-pane { padding-inline: 24px; }
-  h1 { font-size: 26px; }
+  h1 { font-size: 26px; min-height: 3em; }
   .mode-options span { padding-inline: 17px; }
 }
 @media(max-width:720px) {
@@ -95,12 +96,12 @@ math { font-size: 1em; }
   .wordmark { gap: 8px; font-size: 20px; }
   .wordmark img { width: 24px; height: 24px; }
   .source-link { font-size: 14px; }
-  .layout { padding: 18px 16px 40px; display: block; }
+  .layout { height: auto; padding: 18px 16px 40px; display: block; }
   .case-picker { position: static; padding: 15px 16px; }
   .case-picker h2 { margin: 0 0 10px; font-size: 15px; }
   .case-list { display: none; }
   .case-select { display: block; width: 100%; appearance: none; border: 1px solid var(--line); background: #fff url("./assets/chevron-down.svg") right 14px center / 17px no-repeat; border-radius: 5px; padding: 12px 42px 12px 14px; color: var(--ink); font: inherit; }
-  .reading-pane { margin-top: 16px; padding: 20px 17px 0; }
+  .reading-pane { height: auto; overflow: visible; scrollbar-gutter: auto; margin-top: 16px; padding: 20px 17px 0; }
   .question-block { margin-top: 0; padding-bottom: 20px; }
   h1 { font-size: 22px; margin-bottom: 18px; }
   .controls { gap: 17px; }

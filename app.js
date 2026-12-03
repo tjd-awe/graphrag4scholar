@@ -155,6 +155,7 @@ function renderVariant() {
 }
 
 function chooseSample(id) {
+  if (sample?.id === id) return;
   const chosen = samples.find((value) => value.id === id);
   if (!chosen) return;
   const previousMode = sample?.variants[variantKey]?.mode || "expert";
@@ -168,6 +169,7 @@ function chooseSample(id) {
   }
   document.querySelector("#case-select").value = sample.id;
   renderVariant();
+  document.querySelector(".reading-pane").scrollTop = 0;
 }
 
 function renderCases() {
@@ -182,10 +184,7 @@ function renderCases() {
     button.dataset.sample = item.id;
     button.textContent = item.title;
     button.setAttribute("aria-pressed", "false");
-    button.addEventListener("click", () => {
-      chooseSample(item.id);
-      document.querySelector(".reading-pane").scrollIntoView({ block: "start" });
-    });
+    button.addEventListener("click", () => chooseSample(item.id));
     cases.append(button);
     const option = document.createElement("option");
     option.value = item.id;
