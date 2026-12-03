@@ -220,7 +220,7 @@ async function loadSamples() {
   setStatus("正在加载问题");
   document.querySelector("#load-error").hidden = true;
   try {
-    const response = await fetch("./assets/samples.json?v=4");
+    const response = await fetch("./assets/samples.json?v=6");
     if (!response.ok) throw new Error("Sample download failed");
     const data = await response.json();
     for (const entry of data.samples) {
@@ -249,6 +249,7 @@ async function loadSamples() {
 
 document.querySelector("#retry").addEventListener("click", loadSamples);
 loadSamples();
+
 
 
 
