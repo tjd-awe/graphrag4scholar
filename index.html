@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="选择学术问题，浏览 GraphRAG4Scholar 的回答、论文与引用证据。">
+  <meta name="theme-color" content="#244969">
+  <title>GraphRAG4Scholar</title>
+  <link rel="icon" href="./assets/sitemap.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script src="./app.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#question-title">跳到回答</a>
+  <header class="masthead">
+    <a class="wordmark" href="./"><img src="./assets/sitemap.svg" width="28" height="28" alt=""><span>GraphRAG4Scholar</span></a>
+    <a class="source-link" href="https://github.com/gbc1029/data_mining" target="_blank" rel="noopener noreferrer">项目代码</a>
+  </header>
+  <main class="layout">
+    <aside class="case-picker" aria-labelledby="cases-title"><h2 id="cases-title">选择问题</h2><div id="cases" class="case-list" role="group" aria-labelledby="cases-title"></div><select id="case-select" class="case-select" aria-labelledby="cases-title"></select></aside>
+    <div class="reading-pane" id="reading-pane">
+      <section class="question-block" aria-labelledby="question-title">
+        <h1 id="question-title">正在加载问题…</h1>
+        <form id="demo-form" class="controls">
+          <fieldset id="mode-field"><legend class="sr-only">阅读档位</legend><div class="mode-options">
+            <label><input type="radio" name="mode" value="novice"><span>初学者</span></label>
+            <label><input type="radio" name="mode" value="intermediate"><span>进阶</span></label>
+            <label><input type="radio" name="mode" value="expert" checked><span>专家</span></label>
+          </div></fieldset>
+          <label id="interest-field" class="interest-choice"><input id="interest" type="checkbox" checked><span id="interest-label">计算机与信息科学</span></label>
+        </form>
+      </section>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="load-error" class="load-error" hidden><p>页面加载失败</p><button id="retry" type="button">重新加载</button></div>
+      <div id="result-workspace" hidden>
+        <section class="answer-block" aria-labelledby="answer-title"><h2 id="answer-title">综合回答</h2><div id="answer" class="answer"></div></section>
+        <details class="trace-panel" id="trace-panel"><summary>检索过程</summary><ol id="trace" class="trace-list"></ol></details>
+        <section class="papers-block" aria-labelledby="papers-title"><div class="section-heading"><h2 id="papers-title">参考论文 <span id="paper-count"></span></h2><span id="recommendation-count"></span></div><ol id="papers" class="paper-list"></ol></section>
+      </div>
+    </div>
+  </main>
+  <noscript><p>请启用 JavaScript 以查看演示。</p></noscript>
+</body>
+</html>
+
